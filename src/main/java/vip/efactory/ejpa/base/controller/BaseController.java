@@ -23,7 +23,7 @@ import vip.efactory.ejpa.base.entity.BaseEntity;
 import vip.efactory.ejpa.base.service.IBaseService;
 import vip.efactory.ejpa.utils.UpdatePoUtil;
 
-import javax.validation.groups.Default;
+import jakarta.validation.groups.Default;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.time.LocalDateTime;

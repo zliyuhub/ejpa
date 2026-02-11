@@ -15,7 +15,6 @@ import java.util.*;
 /**
  * Description:服务层接口的父接口，继承此接口默认下面的这些方法要实现的，采用泛型的写法
  *
- * @author dbdu
  */
 public interface IBaseService<T extends BaseEntity, ID> {
 
@@ -234,7 +233,6 @@ public interface IBaseService<T extends BaseEntity, ID> {
      *
      * @param var1 可迭代的id集合
      * @return int
-     * @author dbdu
      */
     int deleteAllById(Iterable<ID> var1);
 
@@ -243,7 +241,6 @@ public interface IBaseService<T extends BaseEntity, ID> {
      *
      * @param var1 要更新的实体
      * @return S
-     * @author dbdu
      */
     <S extends T> S update(S var1);
 
@@ -261,7 +258,6 @@ public interface IBaseService<T extends BaseEntity, ID> {
      *
      * @param entity 包含高级查询条件的实体
      * @return java.util.List&lt;T&gt;
-     * @author dbdu
      */
     List<T> advancedQuery(T entity);
 
@@ -271,7 +267,6 @@ public interface IBaseService<T extends BaseEntity, ID> {
      * @param entity   包含高级查询条件的实体
      * @param pageable 分页参数对象
      * @return org.springframework.data.domain.Page&lt;T&gt;
-     * @author dbdu
      */
     Page<T> advancedQuery(T entity, Pageable pageable);
 
@@ -321,7 +316,6 @@ public interface IBaseService<T extends BaseEntity, ID> {
      * @param pageable 分页参数对象
      * @param filter   数据过滤对象
      * @return org.springframework.data.domain.Page&lt;T&gt;
-     * @author dbdu
      */
     Page<T> advancedQuery(T entity, Pageable pageable, DataFilter filter);
 

@@ -22,11 +22,24 @@ public class TenantDataSourceProvider {
 
     // 根据传进来的tenantId决定返回的数据源
     public static DataSource getTenantDataSource(String tenantId) {
+        // 关键排查日志：打印入参、类型、数据源map的key
+        log.info("===== 租户数据源排查 =====");
+        log.info("传入的tenantId: [{}], 类型: [{}]",
+                tenantId, tenantId == null ? "null" : tenantId.getClass().getName());
+        log.info("dataSourceMap已加载的租户ID: [{}]", dataSourceMap.keySet());
+        log.info("默认租户ID: [{}]", TenantConstants.DEFAULT_TENANT_ID);
+
+        // 空值防御：避免null直接走默认值，同时打印警告
+        if (tenantId == null || tenantId.isBlank()) {
+            log.warn("租户ID为空，将使用默认租户ID: {}", TenantConstants.DEFAULT_TENANT_ID);
+            tenantId = TenantConstants.DEFAULT_TENANT_ID.toString();
+        }
+
         if (dataSourceMap.containsKey(tenantId)) {
             log.info("Get Tenant {} DataSource", tenantId);
             return dataSourceMap.get(tenantId);
         } else {
-            log.info("Get Default Tenant DataSource.");
+            log.error("租户{}的数据源未配置，降级使用默认租户数据源", tenantId);
             return dataSourceMap.get(TenantConstants.DEFAULT_TENANT_ID.toString());
         }
     }

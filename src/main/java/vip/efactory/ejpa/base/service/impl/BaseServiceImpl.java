@@ -1,7 +1,11 @@
 package vip.efactory.ejpa.base.service.impl;
 
-
+import jakarta.persistence.criteria.*;
 import com.querydsl.jpa.impl.JPAQueryFactory;
+import jakarta.annotation.PostConstruct;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,12 +26,6 @@ import vip.efactory.ejpa.base.entity.BaseEntity;
 import vip.efactory.ejpa.base.repository.BaseRepository;
 import vip.efactory.ejpa.base.service.IBaseService;
 import vip.efactory.ejpa.datafilter.DataFilter;
-
-import javax.annotation.PostConstruct;
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
-import javax.persistence.criteria.*;
 import java.lang.reflect.Field;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -105,7 +103,6 @@ public class BaseServiceImpl<T extends BaseEntity, ID, BR extends BaseRepository
     /**
      * Description:获取T的Class对象是关键，看构造方法
      *
-     * @author dbdu
      * @date 18-12-22 下午5:15
      */
     protected Class<T> clazz = null;
@@ -113,7 +110,6 @@ public class BaseServiceImpl<T extends BaseEntity, ID, BR extends BaseRepository
     /**
      * Description:注入需要的Repository接口的代理类
      *
-     * @author dbdu
      * @date 18-6-25 下午4:14
      */
     @Autowired
@@ -122,7 +118,6 @@ public class BaseServiceImpl<T extends BaseEntity, ID, BR extends BaseRepository
     /**
      * Description:无参构造函数，获得T1的clazz对象
      *
-     * @author dbdu
      * @date 18-6-27 上午8:19
      */
     public BaseServiceImpl() {
@@ -295,7 +290,6 @@ public class BaseServiceImpl<T extends BaseEntity, ID, BR extends BaseRepository
      *
      * @param [entity]
      * @return java.util.List<T>
-     * @author dbdu
      * @date 19-7-5 下午12:26
      */
     @Override
@@ -314,7 +308,6 @@ public class BaseServiceImpl<T extends BaseEntity, ID, BR extends BaseRepository
      *
      * @param [entity, pageable]
      * @return org.springframework.data.domain.Page<T>
-     * @author dbdu
      * @date 19-7-5 下午12:27
      */
     @Override
@@ -335,7 +328,6 @@ public class BaseServiceImpl<T extends BaseEntity, ID, BR extends BaseRepository
      * @param [pageable]   分页参数
      * @param [dataFilter] 数据过滤范围，优先级高于高级搜索
      * @return org.springframework.data.domain.Page<T>
-     * @author dbdu
      * @date 19-7-5 下午12:27
      */
     @Override
@@ -372,7 +364,6 @@ public class BaseServiceImpl<T extends BaseEntity, ID, BR extends BaseRepository
      *
      * @param [entity]
      * @return void
-     * @author dbdu
      * @date 19-7-5 下午12:31
      */
     private void checkPropertyAndValueValidity(T entity) {
@@ -420,7 +411,6 @@ public class BaseServiceImpl<T extends BaseEntity, ID, BR extends BaseRepository
      *
      * @param [entity]
      * @return org.springframework.data.jpa.domain.Specification<T>
-     * @author dbdu
      * @date 19-7-5 下午12:25
      */
     private Specification<T> getSpecification(T entity) {
@@ -466,7 +456,6 @@ public class BaseServiceImpl<T extends BaseEntity, ID, BR extends BaseRepository
      *
      * @param [key, entity]
      * @return java.lang.String
-     * @author dbdu
      * @date 19-7-7 下午6:10
      */
     private String getPropType(String key, T entity) {

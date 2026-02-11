@@ -13,7 +13,6 @@ import java.util.List;
 /**
  * Description:项目自定义的一些常用的扩展
  *
- * @author dbdu
  */
 @NoRepositoryBean
 public interface BaseRepository<T extends BaseEntity, ID> extends JpaRepository<T, ID>, QuerydslPredicateExecutor<T> {
@@ -34,7 +33,6 @@ public interface BaseRepository<T extends BaseEntity, ID> extends JpaRepository<
      * @param spec     高级条件
      * @param pageable 分页对象
      * @return 分页对象
-     * @author dbdu
      */
     Page<T> findAll(Specification<T> spec, Pageable pageable);
 
@@ -44,7 +42,6 @@ public interface BaseRepository<T extends BaseEntity, ID> extends JpaRepository<
      *
      * @param spec 高级条件
      * @return 列表集合
-     * @author dbdu
      */
     List<T> findAll(Specification<T> spec);
 
@@ -52,7 +49,6 @@ public interface BaseRepository<T extends BaseEntity, ID> extends JpaRepository<
      * Description:获取前25条数据
      *
      * @return 列表集合
-     * @author dbdu
      */
     List<T> findTop25ByOrderByIdDesc();
 }
