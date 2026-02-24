@@ -3,26 +3,30 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>vip.efactory</groupId>
+    <!-- 核心修改1：groupId改为已验证的io.github.zliyuhub -->
+    <groupId>io.github.zliyuhub</groupId>
     <artifactId>ejpa</artifactId>
     <version>4.3.0</version>
     <packaging>jar</packaging>
     <name>ejpa</name>
     <description>基于jpa再封装,常用的模板CRUD,分页排序,多字段高级搜索,国际化，多租户等功能
-        (Re-encapsulation based on Spring Data jpa, commonly used template CRUD, paging sort, multi-field advanced search, internationalization, multi-tenancy and other functions)，https://github.com/vip-efactory/ejpa </description>
+        (Re-encapsulation based on Spring Data jpa, commonly used template CRUD, paging sort, multi-field advanced search, internationalization, multi-tenancy and other functions)，https://github.com/zliyuhub/ejpa </description>
 
     <properties>
         <java.version>21</java.version>
         <spring.boot.version>3.5.5</spring.boot.version>
         <beanutils.version>1.10.1</beanutils.version>
-<!--        <swagger-starter.version>2.0.1.RELEASE</swagger-starter.version>-->
         <lombok.version>1.18.42</lombok.version>
         <common.i18n.version>1.3.0</common.i18n.version>
         <common.base.version>1.3.0</common.base.version>
-<!--        <validation.api.version>2.0.1.Final</validation.api.version>-->
         <ali.ttl.version>2.14.5</ali.ttl.version>
         <querydsl.version>5.1.0</querydsl.version>
         <hutool.version>5.8.41</hutool.version>
+        <!-- 新增插件版本（和别人配置对齐） -->
+        <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
+        <maven-javadoc-plugin.version>3.5.0</maven-javadoc-plugin.version>
+        <maven-gpg-plugin.version>3.2.1</maven-gpg-plugin.version>
+        <central-publishing-maven-plugin.version>0.8.0</central-publishing-maven-plugin.version>
     </properties>
 
     <dependencies>
@@ -81,15 +85,6 @@
             <version>${beanutils.version}</version>
         </dependency>
 
-        <!-- 移除原 Swagger 依赖 -->
-        <!--
-        <dependency>
-            <groupId>com.spring4all</groupId>
-            <artifactId>swagger-spring-boot-starter</artifactId>
-            <version>${swagger-starter.version}</version>
-        </dependency>
-        -->
-
         <!-- 新增 SpringDoc OpenAPI 依赖 -->
         <dependency>
             <groupId>org.springdoc</groupId>
@@ -117,12 +112,6 @@
             <artifactId>spring-data-commons</artifactId>
             <version>${spring.boot.version}</version>
         </dependency>
-        <!-- 实体属性校验注解 -->
-<!--        <dependency>-->
-<!--            <groupId>javax.validation</groupId>-->
-<!--            <artifactId>validation-api</artifactId>-->
-<!--            <version>${validation.api.version}</version>-->
-<!--        </dependency>-->
 
         <dependency>
             <groupId>jakarta.validation</groupId>
@@ -136,7 +125,8 @@
         </dependency>
     </dependencies>
 
-    <url>https://github.com/vip-efactory/ejpa</url>
+    <!-- 核心修改2：仓库地址改为你的GitHub地址 -->
+    <url>https://github.com/zliyuhub/ejpa</url>
     <parent>
         <groupId>org.sonatype.oss</groupId>
         <artifactId>oss-parent</artifactId>
@@ -150,32 +140,37 @@
         </license>
     </licenses>
 
+    <!-- 核心修改3：SCM信息改为你的GitHub仓库 -->
     <scm>
-        <tag>v1.0.0</tag>
-        <url>https://github.com/vip-efactory/ejpa.git</url>
-        <connection>scm:git:https://github.com/vip-efactory/ejpa.git</connection>
-        <developerConnection>scm:git:https://github.com/vip-efactory/ejpa.git</developerConnection>
+        <tag>v4.3.0</tag> <!-- 版本和项目version一致 -->
+        <url>https://github.com/zliyuhub/ejpa.git</url>
+        <connection>scm:git:https://github.com/zliyuhub/ejpa.git</connection>
+        <developerConnection>scm:git:https://github.com/zliyuhub/ejpa.git</developerConnection>
     </scm>
 
+    <!-- 核心修改4：开发者信息改为你自己的 -->
     <developers>
         <developer>
-            <name>dusuanyun</name>
-            <email>dusuanyun@sina.com</email>
-            <organization>efactory.vip</organization>
+            <id>zliyuhub</id> <!-- 你的GitHub用户名 -->
+            <name>张丽玉</name> <!-- 你的真实姓名 -->
+            <email>3388545504@qq.com</email> <!-- 你的邮箱 -->
         </developer>
     </developers>
 
+    <!-- 核心修改5：发布仓库配置（和别人对齐，用新版地址） -->
     <distributionManagement>
-        <snapshotRepository>
-            <id>sonatype</id>
-            <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
-        </snapshotRepository>
         <repository>
-            <id>sonatype</id>
-            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+            <id>ossrh</id> <!-- 和settings.xml里的server.id一致 -->
+            <name>Maven Central Repository</name>
+            <url>https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/</url>
         </repository>
+        <snapshotRepository>
+            <id>ossrh</id>
+            <url>https://s01.oss.sonatype.org/content/repositories/snapshots/</url>
+        </snapshotRepository>
     </distributionManagement>
 
+    <!-- 核心修改6：整合所有发布插件（源码、javadoc、GPG签名、中央仓库发布） -->
     <build>
         <plugins>
             <plugin>
@@ -187,27 +182,70 @@
                     <target>${java.version}</target>
                 </configuration>
             </plugin>
-            <!--不对javadoc 做严格检查 -->
+
+            <!-- 1. 生成源代码jar（中央仓库必需） -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>${maven-source-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- 2. 生成javadoc jar（中央仓库必需） -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.11.2</version>
+                <version>${maven-javadoc-plugin.version}</version>
                 <executions>
                     <execution>
                         <id>attach-javadocs</id>
-                        <phase>package</phase>
                         <goals>
                             <goal>jar</goal>
                         </goals>
                         <configuration>
                             <additionalJOptions>
-                                <additionalJOption>
-                                    -Xdoclint:none
-                                </additionalJOption>
+                                <additionalJOption>-Xdoclint:none</additionalJOption>
                             </additionalJOptions>
+                            <failOnError>false</failOnError> <!-- 避免javadoc报错中断发布 -->
                         </configuration>
                     </execution>
                 </executions>
+            </plugin>
+
+            <!-- 3. GPG签名插件（和别人配置对齐） -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>${maven-gpg-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- 4. 中央仓库发布插件（和别人配置对齐） -->
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>${central-publishing-maven-plugin.version}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>ossrh</publishingServerId> <!-- 和distributionManagement的id一致 -->
+                    <autoPublish>true</autoPublish>
+                    <waitUntil>published</waitUntil>
+                </configuration>
             </plugin>
         </plugins>
     </build>
